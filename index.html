@@ -34,7 +34,8 @@
   .ruler { display:grid; grid-template-columns:1fr 1fr; font-size:10px; color:var(--muted); padding:0 0 4px; flex-shrink:0; }
   .ruler .ticks { display:flex; justify-content:space-between; }
   #rows { flex:1; min-height:0; display:flex; flex-direction:column; position:relative; }
-  .prow { display:grid; grid-template-columns:1fr 1fr; align-items:stretch; cursor:pointer; flex:1; min-height:0; }
+  .prow { border:0; padding:0; width:100%; color:inherit; background:transparent; font:inherit; text-align:inherit; display:grid; grid-template-columns:1fr 1fr; align-items:stretch; cursor:pointer; flex:1; min-height:0; }
+  .prow:focus-visible { outline:2px solid #3d648f; outline-offset:-2px; z-index:1; }
   .prow:hover { filter:brightness(1.06); }
   .prow.sel { filter:brightness(1.1); }
   .cell { display:flex; align-items:center; gap:6px; min-width:0; }
@@ -195,11 +196,12 @@
   </div>
   <div class="group-row">
     <span class="glabel2">特別年齡段：</span>
-    <button data-group="child">兒童 0–12歲</button>
-    <button data-group="youth">青少年 13–18歲</button>
-    <button data-group="college">大專 19–22歲</button>
-    <button data-group="youngpro">青職 23–35歲</button>
+    <button data-group="child">兒童 0–14歲</button>
+    <button data-group="youth">青少年 10–19歲</button>
+    <button data-group="college">大專 15–24歲</button>
+    <button data-group="youngpro">青職 20–39歲</button>
   </div>
+  <p class="shape-label">特別年齡段以完整五歲區間加總，範圍彼此重疊；與下方帶進模擬的年齡定義不同。</p>
   <div class="shot-row"><button id="btnCast" class="cast-btn">一鍵投影</button><button id="btnShot" class="shot-btn">一鍵截圖</button></div>
   <div class="sim-box">
     <div class="sim-head">
@@ -235,7 +237,7 @@
 <div class="below">
   <details>
     <summary>預估方法與假設（2027、2030、2035、2040 為趨勢延續情境）</summary>
-    <p><b>1. 基期：</b>以 2026 年齡段（累計至今）為出發點。2026 年底結算後基數可能上修，預估值亦可能跟著上修。</p>
+    <p><b>1. 基期：</b>以匯出的 2026 男女年齡段（累計至今）為出發點；缺出生年欄位與年齡段的關係尚待確認。2026 年底結算後基數可能上修，預估值亦可能跟著上修。</p>
     <p><b>2. 年齡推移：</b>每年各段約 1/5 人口移入下一個年齡段（段內均勻假設），年齡自然增加；90+ 段累積，不再移出。</p>
     <p><b>3. 各段淨變動：</b>由 2023→2025 全年實際變化推估各段年變動因子，內含死亡、遷出、流失與留人等實際因素；小年齡段以整體趨勢加權收斂，並限制在 0.85–1.15 之間；因子隨時間每年向 1 收斂 5%，避免短期波動被無限外推。2026 為未完成年度，不計入趨勢。</p>
     <p><b>4. 出生：</b>以台中市 2025 年粗出生率約 4.4‰（出生 12,706 人／年底人口 2,868,465 人，內政部戶政司）乘以當年總人數，並假設出生率每年下降 1.5%，反映少子化趨勢。</p>
@@ -246,7 +248,7 @@
   </details>
   <details>
     <summary>實際數據口徑與附註</summary>
-    <p><b>口徑：</b>每個人以該年主日出席 ≥2 個相異週計入；缺出生年者未計入年齡段；未填性別者計入總數，但不列入兩側長條。</p>
+    <p><b>口徑：</b>每個人以該年主日出席 ≥2 個相異週計入。圖表直接使用匯出的男女年齡段，缺出生年欄位與年齡段是否重疊尚待來源確認；各範圍的核對結果列於圖表下方。未填性別者計入原始總數，不列入兩側長條；照顧區及方位總數則由男女年齡段加總。</p>
     <p><b>2024 年附註：</b>41 區加總的性別拆分與總數檔差 1 人（區加總男 2,429、女 3,512；總數檔男 2,428、女 3,513），總數一致，屬系統原始數據本身的差異，本頁各範圍皆照原始檔案呈現。</p>
     <p><b>2026 年附註：</b>2026 年為累計至今（製表 2026-10-26），年底結算會再增加，不宜直接與全年比較。</p>
     <p><b>照顧區：</b>照顧區合計為所屬大區數字加總；平均年齡、中位數為依年齡段估算，青年占比由年齡段推算（35 歲以下）。平均年齡、中位數、青年占比的系統值僅總數與大區有提供。</p>
@@ -272,13 +274,19 @@
 <script>
 let DATA = null, curYear = '2026', curScope = '總數', scaleMode = 'enhanced', outlineOn = true, birthYear = null, groupSel = null;
 const GROUPS = [
-  { key: 'child', label: '兒童', range: '0–12', bands: [0, 1, 2] },
-  { key: 'youth', label: '青少年', range: '13–18', bands: [2, 3] },
-  { key: 'college', label: '大專', range: '19–22', bands: [3, 4] },
-  { key: 'youngpro', label: '青職', range: '23–35', bands: [4, 5, 6, 7] }
+  { key: 'child', label: '兒童', range: '0–14', bands: [0, 1, 2] },
+  { key: 'youth', label: '青少年', range: '10–19', bands: [2, 3] },
+  { key: 'college', label: '大專', range: '15–24', bands: [3, 4] },
+  { key: 'youngpro', label: '青職', range: '20–39', bands: [4, 5, 6, 7] }
 ];
 const FC_YEARS = ['2027', '2030', '2035', '2040'];
 const fmt = n => n.toLocaleString('en-US');
+const rulerValue = (max, fraction, mode) => max * (mode === 'enhanced' ? Math.pow(fraction, 2 / 3) : fraction);
+function reconcileCounts(entry) {
+  const bands = entry.bands.flat().reduce((a, n) => a + n, 0);
+  const missing = entry.missing_birth_year || 0, unspecified = entry.unspecified_gender || 0;
+  return { bands, missing, unspecified, gap: bands + missing + unspecified - entry.total };
+}
 const num1 = v => (Math.round(v * 10) / 10).toString();
 const isFC = y => FC_YEARS.indexOf(y) >= 0;
 const isCare = s => DATA && Object.prototype.hasOwnProperty.call(DATA.care_districts, s);
@@ -844,7 +852,7 @@ function downloadShot() {
   ctx.fillStyle = '#3b332a'; ctx.font = '700 30px ' + font;
   ctx.fillText('2026年台中市召會聚會人數年度統計', pad, y); y += 40;
   ctx.font = '13px ' + font; ctx.fillStyle = '#8a7f70';
-  ctx.fillText('目前顯示：' + curYear + '年（' + yearNote + '）｜範圍：' + scopeName, pad, y); y += 26;
+  ctx.fillText('目前顯示：' + curYear + '年（' + yearNote + '）｜範圍：' + scopeName + (scaleMode === 'enhanced' ? '｜對比增強（非線性）' : '｜真實比例'), pad, y); y += 26;
   if (ageLine) {
     ctx.font = '15px ' + font;
     const age = birthYear ? parseInt(curYear, 10) - birthYear : -1;
@@ -934,7 +942,7 @@ function renderProjection() {
   if (!entry) return;
   const scopeName = curScope === '總數' ? '台中市召會總數' : (isCare(curScope) ? curScope + '照顧區' : (isRegion(curScope) ? curScope : curScope + '大區'));
   const yearNote = isFC(curYear) ? '預估' : (curYear === '2026' ? '累計至今' : '實際');
-  document.getElementById('projSub').innerHTML = '目前顯示：<b>' + curYear + '年（' + yearNote + '）</b>｜範圍：<b>' + scopeName + '</b>' + (sim ? '｜尋求突破模擬' : '');
+  document.getElementById('projSub').innerHTML = '目前顯示：<b>' + curYear + '年（' + yearNote + '）</b>｜範圍：<b>' + scopeName + '</b>' + (sim ? '｜尋求突破模擬' : '') + (scaleMode === 'enhanced' ? '｜對比增強（非線性）' : '｜真實比例');
   const ageEl = document.getElementById('projAge');
   if (birthYear) {
     const age = parseInt(curYear, 10) - birthYear;
@@ -1070,8 +1078,10 @@ function render() {
   document.getElementById('cYouth').textContent = num1(entry.youth_pct) + '%';
 
   let note = '';
-  if (entry.missing_birth_year) note += '缺出生年 ' + fmt(entry.missing_birth_year) + ' 人未計入年齡段。';
-  if (entry.unspecified_gender) note += '未填性別 ' + fmt(entry.unspecified_gender) + ' 人計入總數，但不列入兩側長條。';
+  if (!isFC(curYear) && !sim) {
+    const check = reconcileCounts(entry);
+    note += '口徑核對：男女年齡段 ' + fmt(check.bands) + ' ＋缺出生年 ' + fmt(check.missing) + ' ＋未填性別 ' + fmt(check.unspecified) + ' ＝ ' + fmt(check.bands + check.missing + check.unspecified) + '；總數 ' + fmt(entry.total) + ' 人' + (check.gap ? '，差 ' + (check.gap > 0 ? '+' : '') + fmt(check.gap) + ' 人，欄位是否重疊待確認。' : '，數值相符，欄位是否重疊仍待確認。');
+  }
   if (entry.estimatedStats) note += '平均年齡、中位數為依年齡段估算。';
   if (entry.youthEstimated) note += '青年占比由年齡段推算（35 歲以下）。';
   if (scaleMode === 'enhanced') note += '長條已做對比強調（γ=1.5），實際人數以數字為準。';
@@ -1097,7 +1107,7 @@ function render() {
 
   const maxVal = Math.max.apply(null, entry.bands.flat());
   const wOf = v => maxVal ? (scaleMode === 'enhanced' ? Math.pow(v / maxVal, 1.5) * 100 : v / maxVal * 100) : 0;
-  const ticks = [1, 0.75, 0.5, 0.25, 0].map(f => fmt(Math.round(maxVal * f)));
+  const ticks = [1, 0.75, 0.5, 0.25, 0].map(f => fmt(Math.round(rulerValue(maxVal, f, scaleMode))));
   document.getElementById('rulerL').innerHTML = ticks.map(t => '<span>' + t + '</span>').join('');
   document.getElementById('rulerR').innerHTML = ticks.slice().reverse().map(t => '<span>' + t + '</span>').join('');
 
@@ -1113,8 +1123,10 @@ function render() {
     const i = 18 - ri;
     const label = DATA.band_labels[i];
     const m = entry.bands[i][0], f = entry.bands[i][1], tot = m + f;
-    const row = document.createElement('div');
+    const row = document.createElement('button');
+    row.type = 'button';
     row.className = 'prow';
+    row.setAttribute('aria-label', label + '歲，弟兄 ' + fmt(m) + ' 人，姊妹 ' + fmt(f) + ' 人，合計 ' + fmt(tot) + ' 人');
     if (groupSel) {
       const gb = GROUPS.find(g => g.key === groupSel).bands;
       if (gb.indexOf(i) < 0) row.classList.add('dim');
@@ -1128,6 +1140,7 @@ function render() {
       row.classList.add('sel');
     };
     row.addEventListener('click', show);
+    row.addEventListener('focus', show);
     row.addEventListener('mouseenter', show);
     rowsEl.appendChild(row);
     const y = (ri + 0.5) / 19 * 100;
