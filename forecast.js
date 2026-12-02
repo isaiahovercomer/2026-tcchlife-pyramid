@@ -53,8 +53,19 @@
   }
 
   function entryFromBands(bands) {
+    // 最大餘數法：各格先取整，再分配餘數，使顯示加總等於未取整總數的四捨五入。
+    var cells = [], total = 0;
+    for (var i = 0; i < 19; i++) for (var s = 0; s < 2; s++) {
+      var value = bands[i][s], floor = Math.floor(value);
+      cells.push({ index: i * 2 + s, value: floor, remainder: value - floor });
+      total += value;
+    }
+    var needed = Math.round(total) - cells.reduce(function (n, cell) { return n + cell.value; }, 0);
+    cells.sort(function (a, b) { return b.remainder - a.remainder || a.index - b.index; });
+    for (var k = 0; k < needed; k++) cells[k].value++;
+    cells.sort(function (a, b) { return a.index - b.index; });
     var rb = [];
-    for (var i = 0; i < 19; i++) rb.push([Math.round(bands[i][0]), Math.round(bands[i][1])]);
+    for (var n = 0; n < 19; n++) rb.push([cells[n * 2].value, cells[n * 2 + 1].value]);
     var m = 0, f = 0;
     for (var j = 0; j < 19; j++) { m += rb[j][0]; f += rb[j][1]; }
     return {
