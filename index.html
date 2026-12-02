@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2026年台中市召會聚會人數年度統計</title>
+<link rel="icon" href="data:,">
 <style>
-  :root { --paper:#faf6ef; --card:#ffffff; --ink:#3b332a; --muted:#8a7f70; --line:#ece2d0; --male:#3d648f; --female:#a85a4e; --accent:#8a6d3b; --fc:#b07d2b; }
+  :root { --paper:#f6f4ef; --card:#fff; --ink:#302f2c; --muted:#655f56; --line:#ded8cc; --male:#3d648f; --female:#a85a4e; --accent:#705326; --secondary:#3d648f; --danger:#a82d2d; --fc:#80601e; --radius:14px; --shadow:0 6px 22px rgba(50,40,25,.07); --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px; --text-sm:13px; --text-base:16px; --text-title:30px; }
   body.is-fc { --male:#a8c0d8; --female:#e0b3a8; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--paper); color:var(--ink); font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; line-height:1.6; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
@@ -160,6 +161,45 @@
 .tour-btns button.next { background:var(--accent); color:#fff; border-color:var(--accent); }
 .tour-btns button:disabled { opacity:0.4; cursor:default; }
 .tour-replay { font-size:12px; padding:4px 9px; border:1px solid var(--line); background:#fff; border-radius:999px; cursor:pointer; color:var(--ink); line-height:1.4; }
+/* 統一控制項與版面層級 */
+.wrap, .below { max-width:920px; }
+.wrap { padding-top:var(--space-6); }
+h1 { font-size:var(--text-title); letter-spacing:.01em; text-wrap:balance; }
+.sub { margin:8px 0 18px; }
+.controls { gap:var(--space-3); margin-bottom:var(--space-3); }
+select, button, summary { touch-action:manipulation; }
+button, select, summary { min-height:44px; }
+button { font-family:inherit; transition:background-color .15s, border-color .15s, color .15s, box-shadow .15s; }
+button:not(:disabled):hover { filter:brightness(.93); }
+button:not(:disabled):active { transform:translateY(1px); }
+button:disabled { opacity:.5; cursor:not-allowed; }
+:focus-visible { outline:3px solid #1264a3; outline-offset:3px; }
+.pyramid, .card, details { border-radius:var(--radius); box-shadow:var(--shadow); }
+.pyramid { padding:12px; }
+.card { padding:12px 14px; }
+.cards { gap:10px; }
+.sim-box { padding:14px; border-radius:var(--radius); }
+.sim-grid { gap:8px; }
+.sim-clear { color:var(--danger); }
+.shot-btn { box-shadow:none; }
+.cast-btn { background:#fff; color:var(--secondary); border:1px solid var(--secondary); box-shadow:none; }
+.modal-box { max-width:420px; padding:24px; box-shadow:0 18px 55px rgba(0,0,0,.25); }
+.modal-actions { display:flex; justify-content:flex-end; gap:8px; }
+.modal-box .mbtn.primary { margin-right:0; }
+.modal-box input { min-height:44px; }
+.tour-bubble { box-shadow:0 18px 55px rgba(0,0,0,.25); }
+@media (max-width:600px) {
+  .wrap { padding:18px 14px 8px; }
+  .below { padding:12px 14px 32px; }
+  h1 { font-size:24px; }
+  .scale-toggle { margin-left:0; flex-wrap:wrap; }
+  .shot-row { flex-direction:column; }
+  .shot-row button { width:100%; }
+  .modal-actions { flex-direction:column; }
+  .modal-actions button { width:100%; }
+  .card { padding:10px; min-width:0; }
+}
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { transition-duration:.01ms !important; animation-duration:.01ms !important; } }
 </style>
 </head>
 <body>
@@ -261,11 +301,11 @@
   <div class="modal-box">
     <h2>請輸入你的出生年</h2>
     <p>輸入西元出生年後，網頁會在金字塔上方顯示你在所選年份的年齡，並隨年份切換而改變。出生年只存在你的瀏覽器，不會傳送出去。</p>
-    <input id="birthInput" type="number" inputmode="numeric" placeholder="例如：1985" min="1900" max="2026">
-    <div class="berr" id="birthErr"></div>
-    <div>
-      <button class="mbtn primary" id="birthOk">確認</button>
+    <input id="birthInput" aria-label="西元出生年" aria-describedby="birthErr" type="number" inputmode="numeric" placeholder="例如：1985" min="1900" max="2026">
+    <div class="berr" id="birthErr" role="alert"></div>
+    <div class="modal-actions">
       <button class="mbtn" id="birthSkip">先不輸入</button>
+      <button class="mbtn primary" id="birthOk">確認</button>
     </div>
   </div>
 </div>
