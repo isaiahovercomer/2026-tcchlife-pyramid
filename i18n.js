@@ -25,14 +25,14 @@
     '輪廓線描出目前顯示的長條外緣（依目前比例模式），大致形狀由底部（0–9 歲平均）、最寬段、頂端（85 歲以上平均）三者比較而得：底部最寬且頂端收尖為正三角，頂端最寬且底部收尖為倒三角，上下接近等寬為長方形，底部寬、頂端較窄為梯形，頂端寬、底部較窄為倒梯形，底部與頂端都窄、中段外凸為壺形；僅供直觀參考。':'The outline traces the displayed bars at the current scale. The approximate shape compares the base (average ages 0–9), widest band and top (average ages 85+): triangle, inverted triangle, rectangle, trapezoid, inverted trapezoid or urn. It is a visual reference only.',
     '先選要看的範圍：全召會總數、方位合計、十個照顧區合計，或任一個大區。':'Choose the whole church, a region, a care district or an individual district.',
     '2023–2026 年是實際統計，2027、2030、2035、2040 年是趨勢延續的預估情境。選的年份與範圍顯示在下方的「目前顯示」。':'2023–2026 are actual statistics; 2027, 2030, 2035 and 2040 are forecasts continuing recent trends. The selection appears below.',
-    '輸入出生年後，這裡顯示你在所選年份是幾歲，顏色代表人生階段；點「更改出生年」可以改。':'Enter your birth year to see your age in the selected year. The color indicates your life stage; select Change birth year to edit it.',
+    '輸入出生年後，這裏顯示你在所選年份是幾歲，顏色代表人生階段；點「更改出生年」可以改。':'Enter your birth year to see your age in the selected year. The color indicates your life stage; select Change birth year to edit it.',
     '金字塔是倒置的：0–4 歲在最下面，90 歲以上在最上面。點任一長條，下方會顯示那個年齡段的人數。':'The pyramid has ages 0–4 at the bottom and 90+ at the top. Select a bar to see its counts below.',
     '「真實比例」照實際人數畫；「對比增強」讓小數字也看得見。開「輪廓」描出金字塔外緣與大致形狀。':'True scale shows actual proportions; enhanced contrast makes smaller counts visible. Outline traces the pyramid and shows its approximate shape.',
     '點兒童、青少年、大專或青職，其他段會變淡，並用金框標出那個年齡層的範圍；再點一次取消。':'Choose children, teenagers, college or young working saints to highlight that range. Select it again to clear.',
     '選一個或多個年齡層，模擬自 2026 年起每年帶進人數，和「不行動、只老化」的對照比較。換年份或範圍不會清除，按「清除」才回復。':'Choose age groups to simulate bringing people in each year from 2026 and compare with aging alone. Changing the year or scope preserves the selection; select Clear to reset.',
     '「一鍵截圖」把目前畫面存成圖片；「一鍵投影」開成橫式 4:3 全螢幕，適合接投影幕播放。':'Save image captures the current view; Project opens a landscape 4:3 fullscreen view.',
-    '燈號與形狀在這裡：綠燈結構穩健、黃燈需要留意、紅燈值得警示。選年齡段或做模擬時，總結會跟著換。':'The indicator and shape appear here: green is stable, yellow needs attention, and red is a warning. The summary changes with age groups and simulations.',
-    '想再看一次教學，隨時點這裡「使用教學」。祝你使用愉快！':'Select Guide here whenever you want to see this tutorial again.',
+    '燈號與形狀在這裏：綠燈結構穩健、黃燈需要留意、紅燈值得警示。選年齡段或做模擬時，總結會跟著換。':'The indicator and shape appear here: green is stable, yellow needs attention, and red is a warning. The summary changes with age groups and simulations.',
+    '想再看一次教學，隨時點這裏「使用教學」。祝你使用愉快！':'Select Guide here whenever you want to see this tutorial again.',
     '收縮型，底部窄、老化快。':'Contracting: narrow base and rapid aging. ', '擴張型，底部寬、結構年輕。':'Expanding: wide base and younger population. ', '靜止型，各段分布均勻。':'Stationary: age groups are evenly distributed. ',
     '扶養與接續壓力沉重，宜正視新血來源。':'Support and succession pressures are substantial; consider how to bring in new people. ', '宜持續培育青年世代，鞏固年輕結構。':'Continue nurturing the younger generation. ', '若無新血，總數可能持續下滑，宜留意留人與福音工作。':'Without new people, attendance may continue to decline; give attention to retention and gospel work. ',
     '以此年為基期，後續再看變化。':'Use this year as a baseline for future changes. ', '人數與佔比同步上升，動能良好。':'Both count and share are rising; momentum is good. ', '人數與佔比同步下滑，動能轉弱。':'Both count and share are declining; momentum is weakening. ', '人數成長但佔比未升，動能跟著整體走。':'The count rose but its share did not, following the overall trend. ', '人數減少但佔比未降，相對抗跌。':'The count fell but its share did not. ', '人數大致持平，結構穩定。':'The count is largely unchanged and the structure is stable. ',
@@ -61,6 +61,9 @@
       const count = (s.match(/目前每組每年 ([\d,]+) 人/) || [,''])[1];
       return 'Simulation: starting in 2026, the selected year is the target (2027, 2030, 2035 and 2040 are 1, 4, 9 and 14 years later). Actual years show actual data. Each year one fifth of each band ages into the next before additions; 90+ accumulates. Additions are half male and half female and distributed evenly within each age range. College means ages 19–22, young working saints 23–35, young people 0–35 and other ages 36+. Annual additions per group: 2 per district, 10 per care district, 10 per care district in a regional total, or 100 for the whole church (currently ' + count + ' per group). Deaths, attrition and births are excluded; the comparison shows the difference made by bringing people in.';
     }
+    s = s.replace(/(\d{4})預估/g, '$1 forecast');
+    s = s.replace(/(\d{4})年，你尚未出生/g, 'In $1, you were not yet born');
+    s = s.replace(/(\d{4})年，你 /g, 'In $1, you are ');
     s = s.replace(/([一二三四五六七八九十]+)大區/g, (_, n) => {
       const digits = '一二三四五六七八九';
       const parts = n.split('十');

@@ -200,6 +200,7 @@ button:disabled { opacity:.5; cursor:not-allowed; }
   .card { padding:10px; min-width:0; }
 }
 @media (prefers-reduced-motion:reduce) { *, *::before, *::after { transition-duration:.01ms !important; animation-duration:.01ms !important; } }
+html[lang="en"] .glabel { width:64px; }
 .language-row { display:flex; justify-content:flex-end; }
 #langSwitch { min-width:64px; min-height:44px; }
 </style>
@@ -314,7 +315,7 @@ button:disabled { opacity:.5; cursor:not-allowed; }
 </div>
 
 <script src="language.js"></script>
-<script src="i18n.js"></script>
+<script src="i18n.js?v=1"></script>
 <script src="forecast.js"></script>
 <script>
 let DATA = null, curYear = '2026', curScope = '總數', scaleMode = 'enhanced', outlineOn = true, birthYear = null, groupSel = null;
@@ -613,14 +614,14 @@ const TOUR_VERSION = 1;
 const TOUR_STEPS = [
   { target: () => document.getElementById('scope'), title: '選範圍', text: '先選要看的範圍：全召會總數、方位合計、十個照顧區合計，或任一個大區。' },
   { target: () => document.getElementById('years'), title: '選年份', text: '2023–2026 年是實際統計，2027、2030、2035、2040 年是趨勢延續的預估情境。選的年份與範圍顯示在下方的「目前顯示」。' },
-  { target: () => document.getElementById('ageLine'), title: '你的年齡', text: '輸入出生年後，這裡顯示你在所選年份是幾歲，顏色代表人生階段；點「更改出生年」可以改。' },
+  { target: () => document.getElementById('ageLine'), title: '你的年齡', text: '輸入出生年後，這裏顯示你在所選年份是幾歲，顏色代表人生階段；點「更改出生年」可以改。' },
   { target: () => document.getElementById('rows'), title: '點長條看明細', text: '金字塔是倒置的：0–4 歲在最下面，90 歲以上在最上面。點任一長條，下方會顯示那個年齡段的人數。' },
   { target: () => document.querySelector('.scale-toggle'), title: '輪廓與比例', text: '「真實比例」照實際人數畫；「對比增強」讓小數字也看得見。開「輪廓」描出金字塔外緣與大致形狀。' },
   { target: () => document.querySelector('.group-row'), title: '特別年齡段', text: '點兒童、青少年、大專或青職，其他段會變淡，並用金框標出那個年齡層的範圍；再點一次取消。' },
   { target: () => document.querySelector('.sim-box'), title: '尋求突破', text: '選一個或多個年齡層，模擬自 2026 年起每年帶進人數，和「不行動、只老化」的對照比較。換年份或範圍不會清除，按「清除」才回復。' },
   { target: () => document.querySelector('.shot-row'), title: '一鍵截圖／投影', text: '「一鍵截圖」把目前畫面存成圖片；「一鍵投影」開成橫式 4:3 全螢幕，適合接投影幕播放。' },
-  { target: () => document.getElementById('summary'), title: '總結卡片', text: '燈號與形狀在這裡：綠燈結構穩健、黃燈需要留意、紅燈值得警示。選年齡段或做模擬時，總結會跟著換。' },
-  { target: () => document.getElementById('btnTour'), title: '隨時重看', text: '想再看一次教學，隨時點這裡「使用教學」。祝你使用愉快！' },
+  { target: () => document.getElementById('summary'), title: '總結卡片', text: '燈號與形狀在這裏：綠燈結構穩健、黃燈需要留意、紅燈值得警示。選年齡段或做模擬時，總結會跟著換。' },
+  { target: () => document.getElementById('btnTour'), title: '隨時重看', text: '想再看一次教學，隨時點這裏「使用教學」。祝你使用愉快！' },
 ];
 let tourActive = null;
 function tourSeen() { try { return (parseInt(localStorage.getItem(TOUR_KEY), 10) || 0) >= TOUR_VERSION; } catch (e) { return true; } }
