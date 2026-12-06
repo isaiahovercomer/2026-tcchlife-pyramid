@@ -6,3 +6,7 @@
   Cache-Control: public, max-age=86400
 /pyramid-data.json
   Cache-Control: public, max-age=86400
+/language.js
+  Cache-Control: public, max-age=86400
+/i18n.js
+  Cache-Control: public, max-age=86400

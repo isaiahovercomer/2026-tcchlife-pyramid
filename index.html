@@ -200,10 +200,13 @@ button:disabled { opacity:.5; cursor:not-allowed; }
   .card { padding:10px; min-width:0; }
 }
 @media (prefers-reduced-motion:reduce) { *, *::before, *::after { transition-duration:.01ms !important; animation-duration:.01ms !important; } }
+.language-row { display:flex; justify-content:flex-end; }
+#langSwitch { min-width:64px; min-height:44px; }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div class="language-row"><button id="langSwitch" type="button" aria-label="中文 / English">中／EN</button></div>
   <h1>2026年台中市召會聚會人數年度統計<span id="fBadge" class="badge" style="display:none">預估</span></h1>
   <div class="sub">主日出席 ≥2 個相異週（同週多場算 1 週） · 身分全部（含福音朋友）<br>資料來源：召會生活人數統計（chlife-stat.org）報表 → 年齡結構匯出 · 製表 2026-10-26</div>
 
@@ -310,6 +313,8 @@ button:disabled { opacity:.5; cursor:not-allowed; }
   </div>
 </div>
 
+<script src="language.js"></script>
+<script src="i18n.js"></script>
 <script src="forecast.js"></script>
 <script>
 let DATA = null, curYear = '2026', curScope = '總數', scaleMode = 'enhanced', outlineOn = true, birthYear = null, groupSel = null;
