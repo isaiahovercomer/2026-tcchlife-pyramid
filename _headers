@@ -1,0 +1,8 @@
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/forecast.js
+  Cache-Control: public, max-age=86400
+/pyramid-data.json
+  Cache-Control: public, max-age=86400
