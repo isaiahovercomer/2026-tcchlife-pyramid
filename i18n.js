@@ -76,14 +76,14 @@
   }
   function applyNode(node) {
     if (node.nodeType === Node.TEXT_NODE) {
-      if (!node.parentElement || node.parentElement.id === 'langSwitch' || /^(SCRIPT|STYLE)$/.test(node.parentElement.tagName)) return;
+      if (!node.parentElement || node.parentElement.id === 'langSwitch' || node.parentElement.closest('.site-version') || /^(SCRIPT|STYLE)$/.test(node.parentElement.tagName)) return;
       const current = node.nodeValue, saved = source.get(node);
       const original = saved && current === saved.output ? saved.original : current;
       const output = translate(original);
       source.set(node, { original, output });
       if (current !== output) node.nodeValue = output;
     } else if (node.nodeType === Node.ELEMENT_NODE) {
-      if (node.id === 'langSwitch') return;
+      if (node.id === 'langSwitch' || node.classList.contains('site-version')) return;
       for (const attr of ['aria-label','placeholder','title','label']) {
         if (!node.hasAttribute(attr)) continue;
         let map = source.get(node) || {}, saved = map[attr], current = node.getAttribute(attr);

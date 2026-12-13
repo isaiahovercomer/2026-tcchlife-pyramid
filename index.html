@@ -34,7 +34,7 @@
   .axis { display:grid; grid-template-columns:1fr 1fr; font-size:12px; color:var(--muted); padding:2px 0; flex-shrink:0; }
   .axis .l { text-align:right; padding-right:4px; }
   .axis .r { padding-left:4px; }
-  .ruler { display:grid; grid-template-columns:1fr 1fr; font-size:10px; color:var(--muted); padding:0 0 4px; flex-shrink:0; }
+  .ruler { display:grid; grid-template-columns:1fr 1fr; font-size:12px; color:var(--muted); padding:0 0 4px; flex-shrink:0; }
   .ruler .ticks { display:flex; justify-content:space-between; }
   #rows { flex:1; min-height:0; display:flex; flex-direction:column; position:relative; }
   .prow { border:0; padding:0; width:100%; color:inherit; background:transparent; font:inherit; text-align:inherit; display:grid; grid-template-columns:1fr 1fr; align-items:stretch; cursor:pointer; flex:1; min-height:0; }
@@ -210,7 +210,7 @@ html[lang="en"] .glabel { width:64px; }
 </head>
 <body>
 <div class="wrap">
-  <div class="language-row"><button id="langSwitch" type="button" aria-label="中文 / English">中／EN</button></div>
+  <div class="language-row"><button id="langSwitch" type="button" aria-label="中文 / English">中 / EN</button></div>
   <h1>2026年台中市召會聚會人數年度統計<span id="fBadge" class="badge" style="display:none">預估</span></h1>
   <div class="sub">主日出席 ≥2 個相異週（同週多場算 1 週） · 身分全部（含福音朋友）<br>資料來源：召會生活人數統計（chlife-stat.org）報表 → 年齡結構匯出 · 製表 2026-10-26</div>
 
@@ -302,7 +302,7 @@ html[lang="en"] .glabel { width:64px; }
     <p><b>燈號說明：</b>綠燈（結構穩健）為青年占比 ≥45% 且 65 歲以上 ≤15% 且總數年減不超過 1%；紅燈（值得警示）為 65 歲以上 ≥30%，或 65 歲以上 ≥25% 且 0–14 歲 ≤10%；其餘為黃燈（需要留意）。燈號僅供參考，不代表對任何單位的評價。選取特別年齡段時，總結卡片改為該年齡層的動能分析，顏色按趨勢著色。</p>
     <p><b>輪廓說明：</b>輪廓線描出目前顯示的長條外緣（依目前比例模式），大致形狀由底部（0–9 歲平均）、最寬段、頂端（85 歲以上平均）三者比較而得：底部最寬且頂端收尖為正三角，頂端最寬且底部收尖為倒三角，上下接近等寬為長方形，底部寬、頂端較窄為梯形，頂端寬、底部較窄為倒梯形，底部與頂端都窄、中段外凸為壺形；僅供直觀參考。</p>
   </details>
-  <footer class="site-version">v1.0.1（2026/12/13）</footer>
+  <footer class="site-version">台中聚會統計 v1.0.2（2026/12/13） · <a href="https://isaiah-hub.pages.dev/" style="color:inherit;text-decoration:underline">網頁總覽</a></footer>
 </div>
 
 <div id="birthModal" class="modal" style="display:none">
@@ -319,7 +319,7 @@ html[lang="en"] .glabel { width:64px; }
 </div>
 
 <script src="language.js"></script>
-<script src="i18n.js?v=2"></script>
+<script src="i18n.js?v=3"></script>
 <script src="forecast.js"></script>
 <script>
 let DATA = null, curYear = '2026', curScope = '總數', scaleMode = 'enhanced', outlineOn = true, birthYear = null, groupSel = null;
