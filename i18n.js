@@ -83,6 +83,7 @@
       source.set(node, { original, output });
       if (current !== output) node.nodeValue = output;
     } else if (node.nodeType === Node.ELEMENT_NODE) {
+      if (node.id === 'langSwitch') return;
       for (const attr of ['aria-label','placeholder','title','label']) {
         if (!node.hasAttribute(attr)) continue;
         let map = source.get(node) || {}, saved = map[attr], current = node.getAttribute(attr);
