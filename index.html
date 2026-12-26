@@ -67,11 +67,11 @@
   .sim-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-top:8px; }
   .sim-btn { font-size:13px; padding:6px 12px; border:1.5px solid; border-radius:999px; cursor:pointer; background:#fff; line-height:1.4; text-align:center; }
   .sim-btn[data-sim="child"], .sim-btn[data-sim="youth"], .sim-btn[data-sim="dazhuan"], .sim-btn[data-sim="youngpro"] { border-color:#43a047; color:#2e7d32; }
-  .sim-btn[data-sim="child"].active, .sim-btn[data-sim="youth"].active, .sim-btn[data-sim="dazhuan"].active, .sim-btn[data-sim="youngpro"].active { background:#43a047; color:#fff; }
+  .sim-btn[data-sim="child"].active, .sim-btn[data-sim="youth"].active, .sim-btn[data-sim="dazhuan"].active, .sim-btn[data-sim="youngpro"].active { background:#2e7d32; color:#fff; }
   .sim-btn[data-sim="allYouth"] { border-color:#3d648f; color:#2f4f73; }
   .sim-btn[data-sim="allYouth"].active { background:#3d648f; color:#fff; }
   .sim-btn[data-sim="other"] { border-color:#7a8ba0; color:#5d6d80; }
-  .sim-btn[data-sim="other"].active { background:#7a8ba0; color:#fff; }
+  .sim-btn[data-sim="other"].active { background:#526174; color:#fff; }
   .sim-clear { font-size:12px; color:var(--muted); background:none; border:none; cursor:pointer; text-decoration:underline; padding:5px 6px; }
   .sim-note { font-size:12px; color:var(--muted); line-height:1.7; margin-top:8px; }
   @media (max-width:600px) {
@@ -171,7 +171,7 @@ h1 { font-size:var(--text-title); letter-spacing:.01em; text-wrap:balance; }
 .controls { gap:var(--space-3); margin-bottom:var(--space-3); }
 select, button, summary { touch-action:manipulation; }
 button, select, summary { min-height:44px; }
-button { font-family:inherit; transition:background-color .15s, border-color .15s, color .15s, box-shadow .15s; }
+button { min-width:44px; font-family:inherit; transition:background-color .15s, border-color .15s, color .15s, box-shadow .15s; }
 button:not(:disabled):hover { filter:brightness(.93); }
 button:not(:disabled):active { transform:translateY(1px); }
 button:disabled { opacity:.5; cursor:not-allowed; }
@@ -205,6 +205,7 @@ button:disabled { opacity:.5; cursor:not-allowed; }
 html[lang="en"] .glabel { width:64px; }
 .language-row { display:flex; justify-content:flex-end; }
 #langSwitch { min-width:64px; min-height:44px; }
+.site-version a { display:inline-flex; align-items:center; min-height:44px; }
 .site-version { margin:24px 0 8px; text-align:center; font-size:var(--text-sm); color:var(--muted); }
 </style>
 </head>
@@ -268,7 +269,7 @@ html[lang="en"] .glabel { width:64px; }
   <div id="summary" class="summary sum-yellow"><span class="dot"></span><b class="verdict"></b><span id="sumText"></span></div>
   <div class="detail" id="detail">載入數據中…</div>
   <div id="warn" class="warn" style="display:none"></div>
-  <div id="err" class="err" style="display:none"></div>
+  <div id="err" class="err" role="alert" style="display:none"></div>
 
   <div class="cards">
     <div class="card"><div class="label">總人數</div><div class="value" id="cTotal">—</div></div>
@@ -302,7 +303,7 @@ html[lang="en"] .glabel { width:64px; }
     <p><b>燈號說明：</b>綠燈（結構穩健）為青年占比 ≥45% 且 65 歲以上 ≤15% 且總數年減不超過 1%；紅燈（值得警示）為 65 歲以上 ≥30%，或 65 歲以上 ≥25% 且 0–14 歲 ≤10%；其餘為黃燈（需要留意）。燈號僅供參考，不代表對任何單位的評價。選取特別年齡段時，總結卡片改為該年齡層的動能分析，顏色按趨勢著色。</p>
     <p><b>輪廓說明：</b>輪廓線描出目前顯示的長條外緣（依目前比例模式），大致形狀由底部（0–9 歲平均）、最寬段、頂端（85 歲以上平均）三者比較而得：底部最寬且頂端收尖為正三角，頂端最寬且底部收尖為倒三角，上下接近等寬為長方形，底部寬、頂端較窄為梯形，頂端寬、底部較窄為倒梯形，底部與頂端都窄、中段外凸為壺形；僅供直觀參考。</p>
   </details>
-  <footer class="site-version">台中聚會統計 v1.0.2（2026/12/13） · <a href="https://isaiah-hub.pages.dev/" style="color:inherit;text-decoration:underline">網頁總覽</a></footer>
+  <footer class="site-version">台中聚會統計 v1.0.3（2026/12/26） · <a href="https://isaiah-hub.pages.dev/" style="color:inherit;text-decoration:underline">網頁總覽</a></footer>
 </div>
 
 <div id="birthModal" class="modal" style="display:none">
@@ -330,6 +331,7 @@ const GROUPS = [
   { key: 'youngpro', label: '青職', range: '20–39', bands: [4, 5, 6, 7] }
 ];
 const FC_YEARS = ['2027', '2030', '2035', '2040'];
+const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 const fmt = n => n.toLocaleString('en-US');
 const rulerValue = (max, fraction, mode) => max * (mode === 'enhanced' ? Math.pow(fraction, 2 / 3) : fraction);
 function reconcileCounts(entry) {
@@ -901,7 +903,7 @@ function downloadShot() {
   ctx.textBaseline = 'top'; ctx.textAlign = 'left';
   ctx.fillStyle = '#3b332a'; ctx.font = '700 30px ' + font;
   ctx.fillText('2026年台中市召會聚會人數年度統計', pad, y); y += 40;
-  ctx.font = '13px ' + font; ctx.fillStyle = '#8a7f70';
+  ctx.font = '13px ' + font; ctx.fillStyle = '#655f56';
   ctx.fillText('目前顯示：' + curYear + '年（' + yearNote + '）｜範圍：' + scopeName + (scaleMode === 'enhanced' ? '｜對比增強（非線性）' : '｜真實比例'), pad, y); y += 26;
   if (ageLine) {
     ctx.font = '15px ' + font;
@@ -920,7 +922,7 @@ function downloadShot() {
     y += 28;
   }
   y += 10;
-  ctx.font = '12px ' + font; ctx.fillStyle = '#8a7f70';
+  ctx.font = '12px ' + font; ctx.fillStyle = '#655f56';
   ctx.textAlign = 'right'; ctx.fillText('← 弟兄人數', cx - 8, y);
   ctx.textAlign = 'left'; ctx.fillText('姊妹人數 →', cx + 8, y); y += 22;
   const leftPts = [], rightPts = [];
@@ -973,7 +975,7 @@ function downloadShot() {
     sy += 26;
   });
   y += cardH + 20;
-  ctx.font = '12px ' + font; ctx.fillStyle = '#8a7f70'; ctx.textAlign = 'left';
+  ctx.font = '12px ' + font; ctx.fillStyle = '#655f56'; ctx.textAlign = 'left';
   ctx.fillText('資料來源：召會生活人數統計（chlife-stat.org）報表 → 年齡結構匯出 · 製表 2026-10-26' + (isFC(curYear) ? ' · 預估值，方法見網頁說明' : ''), pad, y);
   cvs.toBlob(blob => {
     if (!blob) return;
@@ -992,7 +994,7 @@ function renderProjection() {
   if (!entry) return;
   const scopeName = curScope === '總數' ? '台中市召會總數' : (isCare(curScope) ? curScope + '照顧區' : (isRegion(curScope) ? curScope : curScope + '大區'));
   const yearNote = isFC(curYear) ? '預估' : (curYear === '2026' ? '累計至今' : '實際');
-  document.getElementById('projSub').innerHTML = '目前顯示：<b>' + curYear + '年（' + yearNote + '）</b>｜範圍：<b>' + scopeName + '</b>' + (sim ? '｜尋求突破模擬' : '') + (scaleMode === 'enhanced' ? '｜對比增強（非線性）' : '｜真實比例');
+  document.getElementById('projSub').innerHTML = '目前顯示：<b>' + escapeHTML(curYear) + '年（' + yearNote + '）</b>｜範圍：<b>' + escapeHTML(scopeName) + '</b>' + (sim ? '｜尋求突破模擬' : '') + (scaleMode === 'enhanced' ? '｜對比增強（非線性）' : '｜真實比例');
   const ageEl = document.getElementById('projAge');
   if (birthYear) {
     const age = parseInt(curYear, 10) - birthYear;
@@ -1022,7 +1024,7 @@ function renderProjection() {
     const leftPts = [], rightPts = [];
     const gb = groupSel ? GROUPS.find(g => g.key === groupSel).bands : null;
     ctx.textBaseline = 'middle';
-    ctx.font = numFont; ctx.fillStyle = '#8a7f70';
+    ctx.font = numFont; ctx.fillStyle = '#655f56';
     ctx.textAlign = 'right'; ctx.fillText('← 弟兄人數', cx - gap, headerH / 2);
     ctx.textAlign = 'left'; ctx.fillText('姊妹人數 →', cx + gap, headerH / 2);
     let y = headerH;
@@ -1117,7 +1119,7 @@ function render() {
 
   const scopeName = curScope === '總數' ? '台中市召會總數' : (isCare(curScope) ? curScope + '照顧區' : (isRegion(curScope) ? curScope : curScope + '大區'));
   const yearNote = isFC(curYear) ? '預估' : (curYear === '2026' ? '累計至今' : '實際');
-  document.getElementById('curLine').innerHTML = '目前顯示：<b>' + curYear + '年（' + yearNote + '）</b>｜範圍：<b>' + scopeName + '</b>' + (sim ? '｜尋求突破模擬' : '');
+  document.getElementById('curLine').innerHTML = '目前顯示：<b>' + escapeHTML(curYear) + '年（' + yearNote + '）</b>｜範圍：<b>' + escapeHTML(scopeName) + '</b>' + (sim ? '｜尋求突破模擬' : '');
   renderAge();
 
   document.getElementById('cTotal').textContent = fmt(entry.total);
@@ -1237,7 +1239,7 @@ function render() {
 
   const parts = Object.keys(DATA.years).map(y => {
     const t = DATA.years[y]['總數'].total;
-    return y === '2026' ? '2026 累計至今 ' + fmt(t) : y + ' ' + fmt(t);
+    return y === '2026' ? '2026 累計至今 ' + fmt(t) : escapeHTML(y) + ' ' + fmt(t);
   });
   document.getElementById('trend').innerHTML = '<b>總數趨勢（實際）：</b>' + parts.join(' → ');
 }
