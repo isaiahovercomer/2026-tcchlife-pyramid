@@ -1,12 +1,18 @@
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; base-uri 'self'; frame-ancestors 'self'; object-src 'none'
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
 /
-  Cache-Control: no-cache
+  Cache-Control: no-cache, must-revalidate
 /index.html
-  Cache-Control: no-cache
+  Cache-Control: no-cache, must-revalidate
 /forecast.js
-  Cache-Control: public, max-age=86400
+  Cache-Control: no-cache
 /pyramid-data.json
-  Cache-Control: public, max-age=86400
+  Cache-Control: no-cache
 /language.js
-  Cache-Control: public, max-age=86400
+  Cache-Control: no-cache
 /i18n.js
-  Cache-Control: public, max-age=86400
+  Cache-Control: no-cache
